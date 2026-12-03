@@ -122,10 +122,13 @@ class PublicationSyncTests(unittest.TestCase):
             "title": manual["title"].replace("Utility-Scale", "Utility–Scale"),
             "authors": "Y Zhang, Q Guan",
             "publication": "arXiv preprint",
+            "cited_by": {"value": 3},
             "year": "2026",
         })
         pubs, preprints = self.transform()
+        p1 = next(p for p in pubs if p.get("paper_id") == "p1")
         self.assertEqual(sum(p.get("paper_id") == "p1" for p in pubs), 1)
+        self.assertEqual(p1["cited_by"], 3)
         self.assertEqual(len(preprints), 1)
         self.assertEqual(preprints[0]["paper_id"], "pre1")
 

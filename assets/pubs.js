@@ -61,7 +61,7 @@
   function renderChips(entry, item) {
     var chips = el('p', 'pub-chips');
     var label = venueLabel(entry, item);
-    if (label) chips.appendChild(el('span', 'chip', label));
+    if (label) chips.appendChild(el('span', item.isPreprint ? 'chip chip--muted' : 'chip', label));
     if (entry.status) chips.appendChild(el('span', 'chip chip--soft', entry.status));
     if (entry.frontispiece && document.getElementById('cover')) {
       var cover = el('a', 'chip chip--soft', 'Frontispiece');
@@ -103,11 +103,6 @@
     return paper;
   }
 
-  function capitalize(value) {
-    value = String(value);
-    return value.charAt(0).toUpperCase() + value.slice(1);
-  }
-
   function collect(list, prefix, isPreprint) {
     return (list || []).map(function (entry, index) {
       var venue = entry.venue_short || (isPreprint ? 'Preprint' : '');
@@ -123,9 +118,13 @@
     });
   }
 
-  function renderInto(list, items, source) {
+  function renderInto(list, pubs, preprints, source) {
     var fragment = document.createDocumentFragment();
-    items.forEach(function (item) { fragment.appendChild(renderPaper(item)); });
+    pubs.forEach(function (item) { fragment.appendChild(renderPaper(item)); });
+    if (preprints.length) {
+      fragment.appendChild(el('p', pubs.length ? 'subhead subhead--rule' : 'subhead', 'Preprints'));
+      preprints.forEach(function (item) { fragment.appendChild(renderPaper(item)); });
+    }
     list.innerHTML = '';
     list.appendChild(fragment);
     list.setAttribute('data-source', source);
@@ -142,7 +141,7 @@
     target.textContent = 'Publication data updated ' + formatted + '.';
   }
 
-  /* Publications first in their curated order, then preprints. */
+  /* Publications first in their curated order, then preprints under a divider. */
   function init() {
     var list = document.getElementById('pub-list');
     if (!list) return;
@@ -154,9 +153,11 @@
       })
       .then(function (data) {
         renderUpdateDate(data && data.meta && data.meta.generated_at);
-        var items = collect(data && data.publications, 'p', false)
-          .concat(collect(data && data.preprints, 'pre', true));
-        if (items.length) renderInto(list, items, (data.meta && data.meta.source) || 'live');
+        var pubs = collect(data && data.publications, 'p', false);
+        var preprints = collect(data && data.preprints, 'pre', true);
+        if (pubs.length || preprints.length) {
+          renderInto(list, pubs, preprints, (data.meta && data.meta.source) || 'live');
+        }
       })
       .catch(function (error) {
         console.error('[publications] load failed; keeping static fallback:', error);

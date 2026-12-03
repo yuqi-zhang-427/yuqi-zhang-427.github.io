@@ -53,10 +53,6 @@ def name_key(name):
     return parts[0][0].lower() + " " + parts[-1].lower()
 
 
-def escape_html(s):
-    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-
-
 def build_authors(raw_authors, full_names, me_keys, corr_keys):
     """Turn Scholar's 'Y Zhang, Q Guan' string into structured author entries,
     expanding abbreviations to full names and flagging me / corresponding."""
@@ -312,6 +308,7 @@ def transform(articles, overrides, author_id):
 
     pubs = []
     preprints = []
+    preprint_citations = {}
     curated_ids = {}
     synced_curated = {}
     for art in articles:
@@ -349,6 +346,9 @@ def transform(articles, overrides, author_id):
 
         # Preprint / under-review → slim entry in the separate preprints list.
         if venue_type == "wip":
+            tk = title_key(title)
+            if tk:
+                preprint_citations[tk] = max(preprint_citations.get(tk, 0), cited_by_count(art))
             preprints.append(apply_display_fields({
                 "citation_id": cid,
                 "title": title,
@@ -443,7 +443,7 @@ def transform(articles, overrides, author_id):
             "venue_type": manual.get("venue_type") or "conf",
             "venue_short": manual.get("venue_short") or "—",
             "year": int(manual.get("year") or 0),
-            "cited_by": int(manual.get("cited_by") or 0),
+            "cited_by": max(int(manual.get("cited_by") or 0), preprint_citations.get(manual_title_key, 0)),
             "links": manual_links,
         }
         apply_display_fields(manual_pub, manual)
