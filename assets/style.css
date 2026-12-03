@@ -199,6 +199,8 @@ h1 {
 .bio li {
   position: relative;
   padding-left: 16px;
+  text-align: justify;
+  text-justify: inter-word;
 }
 
 .bio li + li {
@@ -220,7 +222,7 @@ h1 {
 .interests {
   margin-top: 14px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14.5px;
 }
 
 .interests b {
@@ -641,6 +643,8 @@ a.chip--soft:hover {
   .portrait { width: 132px; }
 
   h1 { font-size: 30px; }
+
+  .bio li { text-align: left; }
 
   .links a,
   .record-links a { padding: 3px 0; }
