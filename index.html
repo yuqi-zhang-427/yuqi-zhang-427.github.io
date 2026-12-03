@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://yuqizhang.me/assets/img/og-card.png">
   <meta name="twitter:image:alt" content="Yuqi Zhang, PhD student in quantum biological computing at Kent State University and Cleveland Clinic">
   <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)">
 
   <script type="application/ld+json">
     {
@@ -64,7 +64,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=4011">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css?v=4013">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/img/icon.png" type="image/png" sizes="180x180">
   <link rel="apple-touch-icon" href="assets/img/icon.png">
@@ -74,13 +82,19 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top">Yuqi Zhang</a>
-      <nav class="nav" aria-label="Sections">
-        <a href="#news">News</a>
-        <a href="#research">Research</a>
-        <a href="#publications">Publications</a>
-        <a href="#talks">Funding &amp; Talks</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <div class="header-actions">
+        <nav class="nav" aria-label="Sections">
+          <a href="#news">News</a>
+          <a href="#research">Research</a>
+          <a href="#publications">Publications</a>
+          <a href="#talks">Funding &amp; Talks</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/></svg>
+          <svg class="icon-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12.8 9.8A5.2 5.2 0 0 1 6.2 3.2a5.5 5.5 0 1 0 6.6 6.6z"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -157,28 +171,28 @@
           <h3 class="pub-title"><a href="https://doi.org/10.1002/advs.202513641" target="_blank" rel="noopener">A Quantum Framework for Protein Binding-Site Structure Prediction on Utility-Level Quantum Processors</a></h3>
           <p class="pub-authors"><b class="author">Yuqi Zhang</b>, <span class="author">Yuxin Yang</span>, <span class="author">William Martin</span>, <span class="author">Kingsten Lin</span>, <span class="author">Zixu Wang</span>, <span class="author">Cheng-Chang Lu</span>, <span class="author">Weiwen Jiang</span>, <span class="author">Ruth Nussinov</span>, <span class="author">Joseph Loscalzo</span>, <span class="author">Qiang Guan*</span>, <span class="author">Feixiong Cheng*</span></p>
           <p class="pub-venue">Advanced Science</p>
-          <p class="pub-links"><a href="https://doi.org/10.1002/advs.202513641" target="_blank" rel="noopener">DOI</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:kNdYIx-mwKoC" target="_blank" rel="noopener">Scholar</a><span class="cites">Cited by 23</span></p>
+          <p class="pub-links"><a href="https://doi.org/10.1002/advs.202513641" target="_blank" rel="noopener">DOI</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:kNdYIx-mwKoC" target="_blank" rel="noopener">Scholar</a></p>
         </article>
         <article class="pub" id="paper-p1">
           <p class="pub-chips"><span class="chip">SC '26</span></p>
-          <h3 class="pub-title"><a href="https://arxiv.org/abs/2607.06971" target="_blank" rel="noopener">Quantum Sampling Architecture for Protein Structure Reconstruction on Utility-Scale Hardware</a></h3>
-          <p class="pub-authors"><b class="author">Yuqi Zhang</b>, <span class="author">Bo Fang</span>, <span class="author">Yuxin Yang</span>, <span class="author">Feixiong Cheng</span>, <span class="author">Jieyang Chen</span>, <span class="author">Sherry Fang</span>, <span class="author">Siwei Chen</span>, <span class="author">Junhan Zhao</span>, <span class="author">Qiang Guan*</span></p>
+          <h3 class="pub-title"><a href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs" target="_blank" rel="noopener">Quantum Sampling Architecture for Protein Structure Reconstruction on Utility-Scale Hardware</a></h3>
+          <p class="pub-authors"><b class="author">Yuqi Zhang</b>, <span class="author">Yuxin Yang</span>, <span class="author">Feixiong Cheng</span>, <span class="author">Jieyang Chen</span>, <span class="author">Sherry Fang</span>, <span class="author">Siwei Chen</span>, <span class="author">Junhan Zhao</span>, <span class="author">Bo Fang*</span>, <span class="author">Qiang Guan*</span></p>
           <p class="pub-venue">The International Conference for High Performance Computing, Networking, Storage, and Analysis (SC)</p>
-          <p class="pub-links"><a href="https://arxiv.org/abs/2607.06971" target="_blank" rel="noopener">arXiv</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:5nxA0vEk-isC" target="_blank" rel="noopener">Scholar</a></p>
+          <p class="pub-links"><a href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs" target="_blank" rel="noopener">IEEE</a><a href="https://arxiv.org/abs/2607.06971" target="_blank" rel="noopener">arXiv</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:5nxA0vEk-isC" target="_blank" rel="noopener">Scholar</a></p>
         </article>
         <article class="pub" id="paper-p3">
           <p class="pub-chips"><span class="chip">SC '25</span></p>
           <h3 class="pub-title"><a href="https://dl.acm.org/doi/full/10.1145/3712285.3759799" target="_blank" rel="noopener">QDockBank: A Dataset for Ligand Docking on Protein Fragments Predicted on Utility-Level Quantum Computers</a></h3>
           <p class="pub-authors"><b class="author">Yuqi Zhang</b>, <span class="author">Yuxin Yang</span>, <span class="author">Cheng-Chang Lu</span>, <span class="author">Weiwen Jiang</span>, <span class="author">Feixiong Cheng</span>, <span class="author">Bo Fang</span>, <span class="author">Qiang Guan*</span></p>
           <p class="pub-venue">The International Conference for High Performance Computing, Networking, Storage, and Analysis (SC)</p>
-          <p class="pub-links"><a href="https://dl.acm.org/doi/full/10.1145/3712285.3759799" target="_blank" rel="noopener">ACM DL</a><a href="https://github.com/yuqi-zhang-427/QDockBank_" target="_blank" rel="noopener">Artifacts</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener">Scholar</a><span class="cites">Cited by 8</span></p>
+          <p class="pub-links"><a href="https://dl.acm.org/doi/full/10.1145/3712285.3759799" target="_blank" rel="noopener">ACM DL</a><a href="https://github.com/yuqi-zhang-427/QDockBank_" target="_blank" rel="noopener">Artifacts</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener">Scholar</a></p>
         </article>
         <article class="pub" id="paper-p4">
           <p class="pub-chips"><span class="chip">ACM TQC 2026</span></p>
           <h3 class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3848024" target="_blank" rel="noopener">A Hybrid Quantum-AI Framework for Protein Structure Prediction on NISQ Devices</a></h3>
           <p class="pub-authors"><b class="author">Yuqi Zhang</b>, <span class="author">Yuxin Yang</span>, <span class="author">Feixiong Cheng</span>, <span class="author">Cheng-Chang Lu</span>, <span class="author">Nima Saeidi</span>, <span class="author">Junhan Zhao</span>, <span class="author">Siwei Chen</span>, <span class="author">Weiwen Jiang</span>, <span class="author">Qiang Guan*</span></p>
           <p class="pub-venue">ACM Transactions on Quantum Computing</p>
-          <p class="pub-links"><a href="https://dl.acm.org/doi/abs/10.1145/3848024" target="_blank" rel="noopener">ACM DL</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener">Scholar</a><span class="cites">Cited by 5</span></p>
+          <p class="pub-links"><a href="https://dl.acm.org/doi/abs/10.1145/3848024" target="_blank" rel="noopener">ACM DL</a><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=Q7Ybs-gAAAAJ&amp;citation_for_view=Q7Ybs-gAAAAJ:3fE2CSJIrl8C" target="_blank" rel="noopener">Scholar</a></p>
         </article>
         <p class="subhead subhead--rule">Preprints</p>
         <article class="pub" id="paper-pre1">
@@ -221,7 +235,7 @@
             <p class="record-title">Paper talk, SC '26</p>
             <p class="record-sub">Quantum Sampling Architecture for Protein Structure Reconstruction on Utility-Scale Hardware</p>
             <p class="record-meta">The International Conference for High Performance Computing, Networking, Storage, and Analysis · McCormick Place, Chicago, Illinois · November 15–20, 2026</p>
-            <p class="record-links"><a href="https://arxiv.org/abs/2607.06971" target="_blank" rel="noopener">Paper</a><a href="https://sc26.supercomputing.org/" target="_blank" rel="noopener">SC26</a></p>
+            <p class="record-links"><a href="https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs" target="_blank" rel="noopener">Paper</a><a href="https://sc26.supercomputing.org/" target="_blank" rel="noopener">SC26</a></p>
           </div>
         </li>
         <li>
@@ -284,7 +298,58 @@
       var words = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
       if (year >= 1 && year <= words.length) el.textContent = words[year - 1];
     })();
+    /* Follow system theme by default; clicking the toggle overrides it until
+       toggled back to match the system again. */
+    (function () {
+      var btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      var root = document.documentElement;
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var lightMeta = document.querySelector('meta[name="theme-color"][media*="light"]');
+      var darkMeta = document.querySelector('meta[name="theme-color"][media*="dark"]');
+
+      function isDark() {
+        return root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+      }
+
+      function sync() {
+        var dark = isDark();
+        var label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+        if (lightMeta && darkMeta) {
+          if (root.dataset.theme) {
+            var color = dark ? '#0f141c' : '#f7f8fa';
+            lightMeta.setAttribute('content', color);
+            darkMeta.setAttribute('content', color);
+          } else {
+            lightMeta.setAttribute('content', '#f7f8fa');
+            darkMeta.setAttribute('content', '#0f141c');
+          }
+        }
+      }
+
+      sync();
+      btn.addEventListener('click', function () {
+        var next = isDark() ? 'light' : 'dark';
+        var sys = mq.matches ? 'dark' : 'light';
+        if (next === sys) {
+          delete root.dataset.theme;
+          try { localStorage.removeItem('theme'); } catch (e) {}
+        } else {
+          root.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        }
+        sync();
+      });
+
+      if (mq.addEventListener) {
+        mq.addEventListener('change', function () {
+          if (!root.dataset.theme) sync();
+        });
+      }
+    })();
   </script>
-  <script src="assets/pubs.js?v=402" defer></script>
+  <script src="assets/pubs.js?v=403" defer></script>
 </body>
 </html>

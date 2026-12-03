@@ -47,7 +47,7 @@ class PublicationSyncTests(unittest.TestCase):
                         cited_by={"value": 4})
         pubs, _ = self.transform()
         paper = self.assert_tqc(pubs)
-        self.assertEqual(paper["cited_by"], 4)
+        self.assertNotIn("cited_by", paper)
         self.assertTrue(paper["links"][-1]["url"].endswith(TQC_ID))
 
     def test_future_id_uses_unique_normalized_title_and_preserves_order(self):
@@ -61,7 +61,7 @@ class PublicationSyncTests(unittest.TestCase):
         pubs, _ = self.transform()
         self.assert_tqc(pubs)
 
-    def test_both_scholar_ids_produce_one_card_without_summing_citations(self):
+    def test_both_scholar_ids_produce_one_card_without_citation_counts(self):
         self.tqc["cited_by"] = {"value": 9}
         current = copy.deepcopy(self.tqc)
         current.update(citation_id=TQC_ID, cited_by={"value": 4})
@@ -69,7 +69,7 @@ class PublicationSyncTests(unittest.TestCase):
         pubs, _ = self.transform()
         paper = self.assert_tqc(pubs)
         self.assertEqual(paper["citation_id"], TQC_ID)
-        self.assertEqual(paper["cited_by"], 9)
+        self.assertNotIn("cited_by", paper)
         self.assertTrue(paper["links"][-1]["url"].endswith(TQC_ID))
 
     def test_ambiguous_title_does_not_apply_an_arbitrary_override(self):
@@ -96,7 +96,7 @@ class PublicationSyncTests(unittest.TestCase):
                        cited_by={"value": 20})
         pubs, _ = self.transform()
         paper = next(p for p in pubs if p.get("paper_id") == "p2")
-        self.assertEqual(paper["cited_by"], 20)
+        self.assertNotIn("cited_by", paper)
         self.assertIn("frontispiece", paper)
         self.assertEqual([p["paper_id"] for p in pubs], EXPECTED_ORDER)
 
@@ -128,7 +128,19 @@ class PublicationSyncTests(unittest.TestCase):
         pubs, preprints = self.transform()
         p1 = next(p for p in pubs if p.get("paper_id") == "p1")
         self.assertEqual(sum(p.get("paper_id") == "p1" for p in pubs), 1)
-        self.assertEqual(p1["cited_by"], 3)
+        self.assertNotIn("cited_by", p1)
+        self.assertEqual(p1["authors"][-2:], [
+            {"name": "Bo Fang", "corresponding": True},
+            {"name": "Qiang Guan", "corresponding": True},
+        ])
+        self.assertEqual(
+            p1["links"][0],
+            {
+                "label": "IEEE",
+                "url": "https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs",
+                "style": "blue",
+            },
+        )
         self.assertEqual(len(preprints), 1)
         self.assertEqual(preprints[0]["paper_id"], "pre1")
 

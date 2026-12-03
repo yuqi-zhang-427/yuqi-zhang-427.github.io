@@ -54,7 +54,6 @@
       "venue_type": "journal",
       "venue_short": "Advanced Science",
       "year": 2025,
-      "cited_by": 23,
       "links": [
         {
           "label": "DOI",
@@ -96,9 +95,6 @@
           "me": true
         },
         {
-          "name": "Bo Fang"
-        },
-        {
           "name": "Yuxin Yang"
         },
         {
@@ -117,6 +113,10 @@
           "name": "Junhan Zhao"
         },
         {
+          "name": "Bo Fang",
+          "corresponding": true
+        },
+        {
           "name": "Qiang Guan",
           "corresponding": true
         }
@@ -126,12 +126,16 @@
       "venue_type": "conf",
       "venue_short": "SC '26",
       "year": 2026,
-      "cited_by": 0,
       "links": [
+        {
+          "label": "IEEE",
+          "url": "https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs",
+          "style": "blue"
+        },
         {
           "label": "arXiv",
           "url": "https://arxiv.org/abs/2607.06971",
-          "style": "blue"
+          "style": "gray"
         },
         {
           "label": "Scholar",
@@ -182,7 +186,6 @@
       "venue_type": "conf",
       "venue_short": "SC '25",
       "year": 2025,
-      "cited_by": 8,
       "links": [
         {
           "label": "ACM DL",
@@ -248,7 +251,6 @@
       "venue_type": "journal",
       "venue_short": "ACM Transactions on Quantum Computing",
       "year": 2026,
-      "cited_by": 5,
       "links": [
         {
           "label": "ACM DL",

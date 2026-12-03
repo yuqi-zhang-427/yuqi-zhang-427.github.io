@@ -2,10 +2,11 @@
 """
 Regenerate data/publications.json from Google Scholar via SerpApi.
 
-Scholar supplies citation counts and discovery metadata. data/overrides.json
-is the authoritative source for the public-facing title, author list, venue,
-year, status, and canonical links of curated papers. This keeps the page stable
-when Scholar abbreviates or changes bibliographic fields.
+Scholar supplies discovery metadata. data/overrides.json is the authoritative
+source for the public-facing title, author list, venue, year, status, and
+canonical links of curated papers. Citation counts are intentionally omitted.
+This keeps the page stable when Scholar abbreviates or changes bibliographic
+fields.
 
 Usage (CI / online):
     SERPAPI_KEY=xxxxx python scripts/fetch_scholar.py
@@ -223,14 +224,6 @@ def parse_year(article):
         return 0
 
 
-def cited_by_count(article):
-    cb = article.get("cited_by") or {}
-    try:
-        return int(cb.get("value") or 0)
-    except (TypeError, ValueError):
-        return 0
-
-
 # --------------------------------------------------------------------------- #
 # Merge
 # --------------------------------------------------------------------------- #
@@ -308,7 +301,6 @@ def transform(articles, overrides, author_id):
 
     pubs = []
     preprints = []
-    preprint_citations = {}
     curated_ids = {}
     synced_curated = {}
     for art in articles:
@@ -346,9 +338,6 @@ def transform(articles, overrides, author_id):
 
         # Preprint / under-review → slim entry in the separate preprints list.
         if venue_type == "wip":
-            tk = title_key(title)
-            if tk:
-                preprint_citations[tk] = max(preprint_citations.get(tk, 0), cited_by_count(art))
             preprints.append(apply_display_fields({
                 "citation_id": cid,
                 "title": title,
@@ -382,7 +371,6 @@ def transform(articles, overrides, author_id):
             "venue_type": venue_type,
             "venue_short": venue_short,
             "year": year,
-            "cited_by": cited_by_count(art),
             "links": links,
         }
         apply_display_fields(pub, ov)
@@ -390,12 +378,10 @@ def transform(articles, overrides, author_id):
             pub["status"] = ov["status"]
         existing = synced_curated.get(override_id) if override_id else None
         if existing is not None:
-            # During a Scholar merge both IDs can coexist. Keep one card,
-            # prefer the configured current ID, and never double-count cites.
-            citations = max(existing["cited_by"], pub["cited_by"])
+            # During a Scholar merge both IDs can coexist. Keep one card and
+            # prefer the configured current ID.
             if cid == override_id:
                 existing.update(pub)
-            existing["cited_by"] = citations
         else:
             pubs.append(pub)
             if override_id:
@@ -443,7 +429,6 @@ def transform(articles, overrides, author_id):
             "venue_type": manual.get("venue_type") or "conf",
             "venue_short": manual.get("venue_short") or "—",
             "year": int(manual.get("year") or 0),
-            "cited_by": max(int(manual.get("cited_by") or 0), preprint_citations.get(manual_title_key, 0)),
             "links": manual_links,
         }
         apply_display_fields(manual_pub, manual)
@@ -452,7 +437,6 @@ def transform(articles, overrides, author_id):
         pubs.append(manual_pub)
 
     # Ordering: explicit overrides.order first for both, then newest.
-    # pubs additionally use cited_by as tiebreak; preprints don't have citations.
     order = overrides.get("order") or []
     idx = {cid: i for i, cid in enumerate(order)}
     manual_ids_by_title = {
@@ -466,10 +450,8 @@ def transform(articles, overrides, author_id):
         manual = idx.get(manual_ids_by_title.get(title_key(p.get("title"))), 10 ** 6)
         return min(direct, curated, manual)
 
-    pubs.sort(key=lambda p: (publication_order(p),
-                             -(p["year"] or 0), -(p["cited_by"] or 0)))
-    preprints.sort(key=lambda p: (publication_order(p),
-                                  -(p["year"] or 0)))
+    pubs.sort(key=lambda p: (publication_order(p), -(p["year"] or 0)))
+    preprints.sort(key=lambda p: (publication_order(p), -(p["year"] or 0)))
     return pubs, preprints
 
 

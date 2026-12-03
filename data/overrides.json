@@ -1,12 +1,12 @@
 {
   "_README": [
     "Supplies the bits Google Scholar can't expose. scripts/fetch_scholar.py matches the current citation_id, citation_aliases (old IDs), or a unique normalized title before merging this file on top.",
-    "The curated 'publications' entries are authoritative for titles, authors, venues, years, statuses, and canonical links. Scholar refreshes citation counts without rewriting those fields.",
+    "The curated 'publications' entries are authoritative for titles, authors, venues, years, statuses, and canonical links. Citation counts are not synced or displayed.",
     "Sync policy — first-author only in both sections. Published journal/conference → full-detail Publications cards. arXiv preprints + under-review → compact Preprints rows (title · venue · year, no authors/citations).",
     "Use 'manual_publications' for accepted papers whose metadata has not reached Scholar yet; matching by title prevents a duplicate when Scholar catches up. A paper with no Scholar record yet takes a stable placeholder citation_id such as 'manual:short-name', which 'order' can reference.",
     "Preprints don't need overrides in most cases; per-paper 'venue_short' and 'links' still work if you want to customize a row.",
     "Corresponding authors are per-paper only. If a paper's entry doesn't list 'corresponding', no author is marked (no global default anymore).",
-    "By design we don't carry impact factors, page numbers, or long conference titles — the Publications layout shows venue + year + citations, all auto-tracked from Scholar.",
+    "By design we don't carry impact factors, citation counts, page numbers, or long conference titles — the Publications layout shows venue + year + canonical links.",
     "Per-paper display fields: 'venue_badge' (short tag above the title, e.g. \"SC '26\"), 'venue_full' (full venue name under the authors; the year is appended), 'image' (a teaser figure under assets/img/papers/). 'summary' is kept in the data but not shown."
   ],
 
@@ -51,22 +51,23 @@
       "title": "Quantum Sampling Architecture for Protein Structure Reconstruction on Utility-Scale Hardware",
       "authors": [
         "Yuqi Zhang",
-        "Bo Fang",
         "Yuxin Yang",
         "Feixiong Cheng",
         "Jieyang Chen",
         "Sherry Fang",
         "Siwei Chen",
         "Junhan Zhao",
+        "Bo Fang",
         "Qiang Guan"
       ],
-      "corresponding": ["Qiang Guan"],
+      "corresponding": ["Bo Fang", "Qiang Guan"],
       "venue_tag": "Conference",
       "venue_short": "SC '26",
       "venue_type": "conf",
       "year": 2026,
       "links": [
-        { "label": "arXiv", "url": "https://arxiv.org/abs/2607.06971", "style": "blue" },
+        { "label": "IEEE", "url": "https://www.computer.org/csdl/proceedings-article/sc/2026/478900c295/2lkuB54aDAs", "style": "blue" },
+        { "label": "arXiv", "url": "https://arxiv.org/abs/2607.06971", "style": "gray" },
         { "label": "Scholar", "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=Q7Ybs-gAAAAJ&citation_for_view=Q7Ybs-gAAAAJ:5nxA0vEk-isC", "style": "gray" }
       ]
     }

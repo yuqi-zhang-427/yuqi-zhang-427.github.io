@@ -98,7 +98,6 @@
       if (!safeUrl(l.url)) return;
       links.appendChild(link(l.label || 'Link', l.url));
     });
-    if (entry.cited_by > 0) links.appendChild(el('span', 'cites', 'Cited by ' + entry.cited_by));
     if (links.childNodes.length) paper.appendChild(links);
     return paper;
   }
